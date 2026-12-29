@@ -9,10 +9,12 @@ export const room1: Room = {
     { id: 'wall-2', surface: 'wall', size: 'small', x: 270, y: 180 },
     { id: 'wall-3', surface: 'wall', size: 'small', x: 450, y: 140 },
     { id: 'wall-4', surface: 'wall', size: 'small', x: 640, y: 180 },
+
     { id: 'back-1', surface: 'floor', size: 'large', x: 110, y: 430 },
     { id: 'back-2', surface: 'floor', size: 'large', x: 290, y: 430 },
     { id: 'back-3', surface: 'floor', size: 'large', x: 520, y: 430 },
     { id: 'back-4', surface: 'floor', size: 'small', x: 700, y: 430 },
+
     { id: 'front-1', surface: 'floor', size: 'large', x: 150, y: 570 },
     { id: 'front-2', surface: 'floor', size: 'large', x: 400, y: 570 },
     { id: 'front-3', surface: 'floor', size: 'small', x: 580, y: 570 },

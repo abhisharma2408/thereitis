@@ -1,6 +1,6 @@
 # There It Is
 
-A 2D spot-the-difference memory game. Memorise the room for 10 seconds, then find the two objects that moved. You have three lives.
+A 2D spot-the-difference memory game. Memorise the room for 10 seconds, then find the objects that moved, across 10 levels. You have three lives.
 
 Built with React, TypeScript, Vite and SVG.
 

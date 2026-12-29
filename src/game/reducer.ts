@@ -1,27 +1,31 @@
 import type { Change } from './changes'
-
-export type Phase = 'ready' | 'memorize' | 'curtain' | 'guess' | 'won' | 'lost'
+import type { Room } from './types'
 
 export interface State {
-  phase: Phase
-  secondsLeft: number
+  phase: 'menu' | 'memorize' | 'curtain' | 'guess' | 'won' | 'lost'
+  level: number
+  room: Room
   changes: Change[]
   found: string[]
   lives: number
+  secondsLeft: number
 }
 
 export type Action =
-  | { type: 'start'; changes: Change[] }
-  | { type: 'tick' }
-  | { type: 'reveal' }
+  | { type: 'start'; level: number; room: Room; changes: Change[]; seconds: number }
+  | { type: 'menu' | 'tick' | 'reveal' }
   | { type: 'guess'; itemId: string | null }
 
-export const initialState: State = { phase: 'ready', secondsLeft: 10, changes: [], found: [], lives: 3 }
+export const initialState: State = {
+  phase: 'menu', level: 0, room: { anchors: [], items: [] }, changes: [], found: [], lives: 3, secondsLeft: 0,
+}
 
 export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'start':
-      return { ...initialState, phase: 'memorize', changes: action.changes }
+      return { ...initialState, phase: 'memorize', level: action.level, room: action.room, changes: action.changes, secondsLeft: action.seconds }
+    case 'menu':
+      return initialState
     case 'tick':
       return state.secondsLeft > 1
         ? { ...state, secondsLeft: state.secondsLeft - 1 }

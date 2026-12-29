@@ -1,29 +1,4 @@
-export type Surface = 'wall' | 'floor'
-export type Size = 'small' | 'large'
-
-export interface Anchor {
-  id: string
-  surface: Surface
-  size: Size
-  x: number
-  y: number
-}
-
-export interface Item {
-  id: string
-  name: string
-  surface: Surface
-  size: Size
-  width: number
-  height: number
-  anchorId: string
-  movable: boolean
-}
-
-export interface Room {
-  width: number
-  height: number
-  floorY: number
-  anchors: Anchor[]
-  items: Item[]
-}
+export type Surface = 'high' | 'ground'
+export interface Anchor { id: string; surface: Surface; x: number; y: number }
+export interface Item { id: string; icon: string; surface: Surface; size: number; anchorId: string }
+export interface Room { anchors: Anchor[]; items: Item[] }
