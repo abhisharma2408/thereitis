@@ -1,32 +1,47 @@
-# React + TypeScript + Vite
+# There It Is
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A 2D spot-the-difference memory game. Memorise the room for 10 seconds, then find the two objects that moved. You have three lives.
 
-Currently, two official plugins are available:
+Built with React, TypeScript, Vite and SVG.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
+You need Node.js 20.19+ or 22.12+.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+git clone https://github.com/abhisharma2408/thereitis.git
+cd thereitis
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open the address shown in the terminal.
+
+## Build
+
+```bash
+npm run build     # output goes to dist/
+npm run preview   # test the build locally
+```
+
+## Deploy
+
+The game is a static site with no backend or environment variables. Fork the repo first, then pick one option.
+
+### Vercel
+
+Import your fork at https://vercel.com/new. Keep the detected Vite settings and click Deploy.
+
+### Netlify
+
+Add a new site from your fork. Build command: `npm run build`. Publish directory: `dist`.
+
+### GitHub Pages
+
+```bash
+npm run build -- --base=/thereitis/
+npx gh-pages@6 -d dist
+```
+
+Then in your fork, go to Settings > Pages, choose "Deploy from a branch" and select `gh-pages`.
+If you renamed the repo, use its name in `--base`.
