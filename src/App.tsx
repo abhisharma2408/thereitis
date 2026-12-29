@@ -29,7 +29,7 @@ export default function App() {
   return (
     <main style={{ textAlign: 'center', padding: 16 }}>
       <h1>There It Is</h1>
-      <Hearts lives={lives} />
+      {(phase === 'guess' || over) && <Hearts lives={lives} />}
       {(phase === 'ready' || over) && (
         <button onClick={() => dispatch({ type: 'start', changes: generateChanges(room1) })}>
           {over ? 'Play again' : 'Start'}
